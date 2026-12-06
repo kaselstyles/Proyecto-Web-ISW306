@@ -72,6 +72,93 @@
         </form>
 
     </section>
+   
+<!-- FILTRO DINÁMICO DE SERVICIOS - FASE 2 -->
+<section id="servicios" aria-labelledby="titulo-servicios">
 
+    <h2 id="titulo-servicios">
+        Nuestros servicios y suplementos
+    </h2>
+
+    <p>Encuentra lo que necesitas para tu entrenamiento.</p>
+
+    <div class="controles-servicios">
+
+        <label for="categoria-servicio">
+            Filtrar por categoría:
+        </label>
+
+        <select id="categoria-servicio">
+            <option value="todos">Todas las categorías</option>
+            <option value="entrenamiento">Entrenamiento</option>
+            <option value="nutricion">Nutrición</option>
+            <option value="proteinas">Proteínas</option>
+            <option value="creatinas">Creatinas</option>
+            <option value="preentrenos">Pre-entrenos</option>
+        </select>
+
+        <label for="buscar-servicio">
+            Buscar servicio o suplemento:
+        </label>
+
+        <input
+            type="search"
+            id="buscar-servicio"
+            placeholder="Buscar..."
+        >
+
+    </div>
+
+    <p id="contador-servicios" role="status" aria-live="polite">
+        6 resultados encontrados
+    </p>
+
+    <div id="listado-servicios" class="lista-servicios">
+
+        <article class="tarjeta-servicio"
+                 data-categoria="entrenamiento">
+            <h3>Entrenamiento personalizado</h3>
+            <p>Rutinas adaptadas a tus objetivos.</p>
+        </article>
+
+        <article class="tarjeta-servicio"
+                 data-categoria="entrenamiento">
+            <h3>Clases grupales</h3>
+            <p>Entrenamiento en grupo con instructores.</p>
+        </article>
+
+        <article class="tarjeta-servicio"
+                 data-categoria="nutricion">
+            <h3>Asesoría nutricional</h3>
+            <p>Orientación nutricional deportiva.</p>
+        </article>
+
+        <article class="tarjeta-servicio"
+                 data-categoria="proteinas">
+            <h3>Proteína Whey</h3>
+            <p>Suplemento de proteína deportiva.</p>
+        </article>
+
+        <article class="tarjeta-servicio"
+                 data-categoria="creatinas">
+            <h3>Creatina monohidratada</h3>
+            <p>Suplemento para el entrenamiento.</p>
+        </article>
+
+        <article class="tarjeta-servicio"
+                 data-categoria="preentrenos">
+            <h3>Pre-entreno</h3>
+            <p>Suplementos para antes de entrenar.</p>
+        </article>
+
+    </div>
+
+    <p id="sin-servicios" hidden>
+        No se encontraron resultados para tu búsqueda.
+    </p>
+
+</section>
+<!-- FIN DEL FILTRO DE SERVICIOS -->
+ 
 </body>
 </html>
