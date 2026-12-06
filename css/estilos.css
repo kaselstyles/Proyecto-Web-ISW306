@@ -105,11 +105,34 @@ h1 { font-size: clamp(2.5rem,5vw,4.6rem); margin: 0 0 24px; max-width: 650px; }
 .contenedor-formulario textarea { min-height: 120px; resize: vertical; }
 .contenedor-formulario button { width: 100%; border: none; background: var(--acento); color: #11200b; padding: 16px; border-radius: 12px; cursor: pointer; font-size: 1rem; font-weight: 800; transition: background .2s,transform .2s; margin-top: 10px; }
 .contenedor-formulario button:hover { background: #c5ff7c; transform: translateY(-2px); }
+.contenedor-formulario select { appearance: none; min-height: 54px; cursor: pointer; padding-right: 40px; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20' viewBox='0 0 24 24' fill='none' stroke='%23a7f04b' stroke-width='2'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right 14px center; }
 header:has(.logo) { width: 100%; padding: 25px 10%; border-bottom: 1px solid var(--borde); }
 .logo h1 { font-size: 2rem; font-weight: 800; margin: 0; }
 .logo span { color: var(--acento); }
 .logo p { color: var(--secundario); font-size: .9rem; margin: 5px 0 0; }
 
+/* Validacion del formulario - Fase 2 */
+.contenedor-formulario .campo-error { border-color: #ff6262; }
+.contenedor-formulario .campo-error:focus { border-color: #ff6262; outline-color: #ff6262; box-shadow: 0 0 10px rgba(255,98,98,.15); }
+.mensaje-error { color: #ff6262; font-size: .85rem; margin-top: 6px; }
+.mensaje-error:empty { display: none; }
+
+/* Ventana emergente de confirmacion */
+.modal-confirmacion { width: min(450px,calc(100% - 32px)); max-height: 90vh; margin: auto; padding: 40px 30px; background: var(--superficie); color: var(--texto); border: 1px solid var(--acento); border-radius: var(--radio); text-align: center; box-shadow: 0 20px 80px #0008; }
+.modal-confirmacion:not([open]) { display: none; }
+.modal-confirmacion::backdrop { background: rgba(0,0,0,.75); backdrop-filter: blur(5px); }
+.modal-confirmacion[open] { animation: aparecer-modal .3s ease-out; }
+.icono-exito { display: grid; place-items: center; width: 80px; height: 80px; margin: 0 auto 24px; background: rgba(167,240,75,.1); border: 2px solid var(--acento); border-radius: 50%; color: var(--acento); font-size: 2.5rem; }
+.modal-confirmacion h3 { color: var(--acento); font-size: 1.8rem; margin: 0 0 16px; }
+.modal-confirmacion p { color: var(--secundario); font-size: .95rem; line-height: 1.6; margin: 0 0 25px; }
+.modal-confirmacion button { width: 100%; background: var(--acento); color: #11200b; border: none; border-radius: 12px; padding: 14px; font-weight: 800; cursor: pointer; transition: background .2s,transform .2s; }
+.modal-confirmacion button:hover { background: #c5ff7c; transform: translateY(-2px); }
+
+/* Animacion de la ventana emergente */
+@keyframes aparecer-modal {
+    from { opacity: 0; transform: translateY(20px) scale(.95); }
+    to { opacity: 1; transform: translateY(0) scale(1); }
+}
 /* Filtro dinamico de servicios - Fase 2 */
 #servicios { width: min(1160px, calc(100% - 40px)); margin-inline: auto; padding: 86px 0; }
 #titulo-servicios { font-size: clamp(2rem,3.5vw,3.15rem); margin: 0 0 18px; }
@@ -161,4 +184,5 @@ header:has(.logo) { width: 100%; padding: 25px 10%; border-bottom: 1px solid var
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   *, *::before, *::after { transition-duration: .01ms !important; }
+  .modal-confirmacion[open] { animation: none; }
 }
