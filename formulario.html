@@ -6,7 +6,7 @@
     <title>NOVA GYM | Contacto y Pedidos</title>
 
     <!-- CSS -->
-    <link rel="stylesheet" href="estilos.css">
+    <link rel="stylesheet" href="css/estilos.css">
 
     <!-- Google Fonts -->
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&display=swap" rel="stylesheet">
@@ -27,42 +27,47 @@
             <p>Completa los siguientes datos y nos pondremos en contacto contigo.</p>
         </div>
 
-        <form action="#" method="post">
+        <form id="formulario-pedido" action="#" method="post" novalidate>
 
             <div class="grupo">
-                <label>Nombre Completo</label>
-                <input type="text" placeholder="Ingrese su nombre">
+                <label for="nombre">Nombre Completo</label>
+                <input type="text" id="nombre" name="nombre" placeholder="Ingrese su nombre" required>
+                <span class="mensaje-error" id="error-nombre"></span>
             </div>
 
             <div class="grupo">
-                <label>Correo Electrónico</label>
-                <input type="email" placeholder="ejemplo@gmail.com">
+                <label for="correo">Correo Electrónico</label>
+                <input type="email" id="correo" name="correo" placeholder="ejemplo@gmail.com" required>
+                <span class="mensaje-error" id="error-correo"></span>
             </div>
 
             <div class="grupo">
-                <label>Teléfono</label>
-                <input type="tel" placeholder="809-000-0000">
+                <label for="telefono">Teléfono</label>
+                <input type="tel" id="telefono" name="telefono" placeholder="809-000-0000" required>
+                <span class="mensaje-error" id="error-telefono"></span>
             </div>
 
             <div class="grupo">
-                <label>Producto de interés</label>
-                <select>
-                    <option>Seleccione una opción</option>
-                    <option>Proteína Whey</option>
-                    <option>Creatina</option>
-                    <option>Pre-entreno</option>
-                    <option>Asesoría nutricional</option>
+                <label for="producto">Producto de interés</label>
+                <select id="producto" name="producto" required>
+                    <option value="">Seleccione una opción</option>
+                    <option value="proteina">Proteína Whey</option>
+                    <option value="creatina">Creatina</option>
+                    <option value="preentreno">Pre-entreno</option>
+                    <option value="asesoria">Asesoría nutricional</option>
                 </select>
+                <span class="mensaje-error" id="error-producto"></span>
             </div>
 
             <div class="grupo">
-                <label>Cantidad</label>
-                <input type="number" min="1" placeholder="Cantidad deseada">
+                <label for="cantidad">Cantidad</label>
+                <input type="number" id="cantidad" name="cantidad" min="1" step="1" placeholder="Cantidad deseada" required>
+                <span class="mensaje-error" id="error-cantidad"></span>
             </div>
 
             <div class="grupo">
-                <label>Mensaje</label>
-                <textarea rows="5" placeholder="Escribe aquí tus comentarios..."></textarea>
+                <label for="mensaje">Mensaje</label>
+                <textarea id="mensaje" name="mensaje" rows="5" placeholder="Escribe aquí tus comentarios..."></textarea>
             </div>
 
             <button type="submit">
@@ -72,6 +77,23 @@
         </form>
 
     </section>
+
+    <!-- Ventana emergente de confirmacion -->
+    <dialog id="mensaje-exito" class="modal-confirmacion" aria-labelledby="titulo-confirmacion">
+
+        <div class="icono-exito">&#10003;</div>
+
+        <h3 id="titulo-confirmacion">¡Solicitud recibida!</h3>
+
+        <p>Gracias por confiar en NOVA GYM. Su solicitud será procesada y nuestro equipo se pondrá en contacto con usted lo antes posible.</p>
+
+        <button type="button" id="cerrar-modal">
+            Aceptar
+        </button>
+
+    </dialog>
+
+    <script src="js/validacion-formulario.js"></script>
 
 </body>
 </html>
